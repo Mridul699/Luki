@@ -51,3 +51,18 @@ python3 toolkit.py scanme.nmap.org
 
 ## ⚠️ Legal Disclaimer
 This toolkit is built strictly for educational purposes, authorized security auditing, and in-scope bug bounty reconnaissance. Only scan systems and domains you own or have explicit written permission to test.
+
+
+
+
+
+
+#!/bin/bash
+echo "[*] Installing system tools and Python requirements..."
+if command -v pkg &> /dev/null; then
+    pkg update -y && pkg install python nmap whois -y
+elif command -v apt-get &> /dev/null; then
+    sudo apt-get update && sudo apt-get install -y python3 python3-pip nmap whois
+fi
+pip install -r requirements.txt
+echo "[+] Setup complete! Run: python toolkit.py scanme.nmap.org"
